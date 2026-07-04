@@ -1,0 +1,15 @@
+class Solution {
+public:
+    bool isValidBST(TreeNode* root) {
+        return valid(root, LONG_MIN, LONG_MAX);
+    }
+
+    bool valid(TreeNode* root, long low, long high) {
+        if (!root) return true;
+
+        return root->val > low &&
+               root->val < high &&
+               valid(root->left, low, root->val) &&
+               valid(root->right, root->val, high);
+    }
+};
